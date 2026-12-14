@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243a">
+  <title>X TRANSFER</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    :root{font-family:Arial,sans-serif;color:#172334;background:#f3f6fa}
+    *{box-sizing:border-box} body{margin:0}
+    header{background:#10243a;color:white;padding:18px 16px}
+    header h1{margin:0;font-size:24px;letter-spacing:1px}
+    header p{margin:5px 0 0;color:#d7e3ef;font-size:13px}
+    main{max-width:760px;margin:18px auto;padding:0 12px}
+    .card{background:white;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 10px #10243a12}
+    h2{font-size:18px;margin:0 0 12px}
+    label{display:block;font-size:14px;font-weight:bold;margin:10px 0 5px}
+    input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:white}
+    button{border:0;border-radius:9px;padding:12px 15px;background:#1769aa;color:white;font-size:15px;font-weight:bold;margin-top:12px;width:100%}
+    button.secondary{background:#e7edf4;color:#172334}
+    button.danger{background:#a83232}
+    .row{display:flex;gap:8px}.row>*{flex:1}
+    .muted{color:#64748b;font-size:13px;line-height:1.45}
+    .hidden{display:none!important}.status{padding:10px;border-radius:8px;background:#edf5ff;color:#17456d;font-size:14px;margin:10px 0}
+    .item{border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin:9px 0}
+    .item strong{display:block;margin-bottom:5px}.pill{display:inline-block;background:#e8f1fb;color:#17456d;padding:4px 8px;border-radius:20px;font-size:12px}
+    #recaptcha-container{margin-top:10px}
+    @media(min-width:600px){button{width:auto}.actions button{width:auto}}
+  </style>
+</head>
+<body>
+<header><h1>X TRANSFER</h1><p>THY personeli için taksi çağrı ve rezervasyon sistemi</p></header>
+<main>
+  <div id="notice" class="status">Sistem başlatılıyor…</div>
+
+  <section id="login" class="card">
+    <h2>Telefon ile giriş / kayıt</h2>
+    <p class="muted">Telefon numaranızı Türkiye koduyla yazın. Örnek: +905xxxxxxxxx</p>
+    <label for="phone">Telefon numarası</label>
+    <input id="phone" type="tel" placeholder="+905xxxxxxxxx" autocomplete="tel">
+    <div id="recaptcha-container"></div>
+    <button id="send-code">SMS kodu gönder</button>
+    <div id="verify-area" class="hidden">
+      <label for="sms-code">SMS doğrulama kodu</label>
+      <input id="sms-code" inputmode="numeric" placeholder="SMS kodu">
+      <button id="verify-code">Doğrula ve giriş yap</button>
+    </div>
+  </section>
+
+  <section id="profile" class="card hidden">
+    <h2>Üyelik bilgileri</h2>
+    <label for="fullname">Adınız ve soyadınız</label>
+    <input id="fullname" placeholder="Ad Soyad">
+    <button id="save-profile">Üyelik başvurusu gönder</button>
+    <p class="muted">Başvurunuz ana yönetici tarafından onaylandıktan sonra taksi çağırabilirsiniz.</p>
+  </section>
+
+  <section id="member-app" class="hidden">
+    <div class="card">
+      <h2>Taksi çağır</h2>
+      <label for="pickup">Nereden alınacaksınız?</label>
+      <input id="pickup" placeholder="Ev adresi / konum">
+      <label for="destination">Nereye gideceksiniz?</label>
+      <input id="destination" placeholder="Örn. İstanbul Havalimanı">
+      <label for="when">Çağrı türü</label>
+      <select id="when"><option value="now">Hemen taksi</option><option value="reservation">İleri tarihli rezervasyon</option></select>
+      <div id="reservation-time" class="hidden">
+        <label for="reserve-at">Alınma tarihi ve saati</label>
+        <input id="reserve-at" type="datetime-local">
+      </div>
+      <label for="notes">Not (isteğe bağlı)</label>
+      <textarea id="notes" rows="2" placeholder="Ek bilgi"></textarea>
+      <button id="create-request">Taksi talebi gönder</button>
+      <p class="muted">Ödeme doğrudan taksi şoförüne yapılır.</p>
+    </div>
+    <div class="card"><h2>Çağrılarım</h2><div id="my-requests"></div></div>
+  </section>
+
+  <section id="admin-app" class="card hidden">
+    <h2>Yönetici – Gelen çağrılar</h2>
+    <p class="muted">Yardımcı yöneticiler yalnızca çağrıları görüntüleyip taksici atayabilir. Üye ve fiyat yönetimi bu sürümde ana yöneticiye ayrılmıştır.</p>
+    <div id="admin-requests"></div>
+  </section>
+
+  <section id="owner-app" class="card hidden">
+    <h2>Ana yönetici işlemleri</h2>
+    <p class="muted">Üye onayı ve fiyat düzenleme sonraki aşamada güvenli yönetim ekranına eklenecek. Yönetici yetkileri Firebase konsolundan atanır.</p>
+    <h2>Bekleyen üyelik başvuruları</h2>
+    <div id="pending-members"></div>
+  </section>
+
+  <section id="account" class="card hidden">
+    <div id="account-info" class="muted"></div>
+    <button id="logout" class="secondary">Çıkış yap</button>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
